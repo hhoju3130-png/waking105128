@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 건강 수첩</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1f5fbf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="건강 수첩">
 <style>
   * { box-sizing: border-box; }
 
@@ -241,6 +248,13 @@
     var text = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + days[now.getDay()];
     document.getElementById('today').textContent = text;
   })();
+
+  // 진짜 앱처럼 설치되고, 인터넷이 없어도 열리게 합니다.
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
